@@ -1,0 +1,46 @@
+# Path registry for project_skeleton on hpc02.
+project:
+  name: project_skeleton
+  root: /path/to/your_project
+  host: hpc02
+  shared_fs: ""
+  fs_owner_host: ""
+  workflow: 00.topInfo/02.activedoc/2026-11-20_workflow_v1.md
+
+execution:
+  io_bound_host: ""
+  cpu_bound_host: ""
+  gpu_host: ""
+  measured: {}
+
+dirs:
+  topinfo: 00.topInfo
+  config: 00.topInfo/01.config
+  activedoc: 00.topInfo/02.activedoc
+  history: 00.topInfo/99.history
+  src: 01.src
+  lib: 01.src/script/lib
+  scripts: 01.src/script
+  logs: 01.src/logs
+  envlists: 01.src/envlists
+  envs: 02.envs
+  tools: 03.tools
+  rawdata: 04.RAWDATA
+  results: 05.results
+  temp: 99.temp
+
+config:
+  pipeline: 00.topInfo/01.config/pipeline.yaml
+
+stages:
+  "00": 00.rawdata
+  "01": 01.analysis_example
+
+envs: {}
+tools: {}
+data:
+  rawdata_manifest: 04.RAWDATA/00.manifest/README.md
+
+# Optional: add this section only when the project consumes an external
+# read-only release; record the release id and resolved paths here.
+upstream: {}
