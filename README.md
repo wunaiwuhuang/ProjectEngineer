@@ -42,9 +42,9 @@
 
 | 目录 | 内容 |
 |---|---|
-| `01.templates/` | 可直接复制的骨架、stage 模板、配置模板、run wrapper |
+| `01.templates/` | 骨架的唯一渲染源：stage / config / docs / run 模板；`project_skeleton/` 为生成快照 |
 | `02.checklists/` | 新项目、rawdata、阶段验收、审计、交接清单 |
-| `03.scripts/` | `bootstrap_project.sh`（建骨架）、`validate_project.py`（查合规） |
+| `03.scripts/` | `bootstrap_project.sh`（建骨架）、`validate_project.py`（查合规）、`render_tpl.py`（渲染模板）、`refresh_skeleton.sh`（重建快照）、`tests/golden.sh`（端到端自检） |
 
 ## 目录
 
@@ -71,6 +71,10 @@ ProjectEngineer/
 ## 快速自检
 
 ```bash
+# 规范仓库自身：模板 / bootstrap / wrapper / validator
+bash 03.scripts/tests/golden.sh
+
+# 某个项目的结构合规
 python3 03.scripts/validate_project.py <project_root>
 ```
 
@@ -80,7 +84,7 @@ python3 03.scripts/validate_project.py <project_root>
 
 ## 版本规则
 
-- 本规范用**日期版本**：`YYYY-MM-DD`，当前为 `2026-11-20`。
+- 本规范用**日期版本**：`YYYY-MM-DD`，当前为 `2026-11-20`（v2；同日修订不换日期，用版本号区分）。
 - General 的规则编号稳定；废弃规则不删号，标记 `DEPRECATED` 并说明替代项。
 - 项目不必与规范同版本；项目在 `README.md` 里写“遵循 ProjectEngineer vYYYY-MM-DD”。
 - 改版顺序固定：General → RealProject → 模板 / 清单 / 脚本；版本历史记在本文件末尾。
@@ -90,3 +94,4 @@ python3 03.scripts/validate_project.py <project_root>
 | 版本 | 日期 | 说明 |
 |---|---|---|
 | v1 | 2026-11-20 | 首版：General 12 个主题、RealProject 案例、9 个模板、5 个清单、bootstrap 与 validator。 |
+| v2 | 2026-11-20 | 阶段编号禁用字母后缀（仅脚本可用）；归档检查补全为三处；meta 字段表与 `interrupted` 状态；`run_wrapper.sh` 移入 `lib/` 并由 bootstrap 生成；模板成为唯一渲染源，`project_skeleton` 改为生成物；新增 `render_tpl.py`、`refresh_skeleton.sh`、`tests/golden.sh`。 |
