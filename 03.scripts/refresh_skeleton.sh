@@ -1,0 +1,42 @@
+#!/bin/bash
+# ============================================================================
+# File     : refresh_skeleton.sh
+# Purpose  : Rebuild 01.templates/project_skeleton/ from bootstrap_project.sh.
+# Inputs   : none (uses the repo this script lives in)
+# Outputs  : 01.templates/project_skeleton/ replaced whole, + GENERATED.md
+# Host     : hpc01/hpc02
+# Usage    : bash 03.scripts/refresh_skeleton.sh
+# Notes    : The snapshot is a browsing aid and the golden test's reference.
+#            Never edit it by hand; edit 01.templates/ or bootstrap instead.
+# ============================================================================
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PE="$(cd "$HERE/.." && pwd)"
+SNAP="$PE/01.templates/project_skeleton"
+BUILD="$PE/99.temp/_skeleton_build"
+
+rm -rf "$BUILD"
+mkdir -p "$PE/99.temp"
+
+bash "$HERE/bootstrap_project.sh" "$BUILD" project_skeleton hpc02
+
+cat > "$BUILD/GENERATED.md" <<'EOF'
+# 生成物，不要手改
+
+本目录是 `03.scripts/bootstrap_project.sh` 的输出快照，
+由 `03.scripts/refresh_skeleton.sh` 重建，用于浏览目标结构与 golden 比对。
+
+要改骨架：改 `01.templates/` 或 `03.scripts/bootstrap_project.sh`，然后：
+
+```bash
+bash 03.scripts/refresh_skeleton.sh
+bash 03.scripts/tests/golden.sh
+```
+EOF
+
+rm -rf "$SNAP"
+mv "$BUILD" "$SNAP"
+
+echo "snapshot refreshed: $SNAP"
+echo "next: bash 03.scripts/tests/golden.sh"

@@ -1,8 +1,8 @@
 # project_skeleton
 
 > 状态：骨架已建立（2026-11-20）；00.rawdata 待填，01 起待实现。
-> 遵循：ProjectEngineer v2026-11-20
-> 根目录：/path/to/your_project
+> 遵循：ProjectEngineer v2（2026-11-20）
+> 根目录：/storage3/kwonschullab/Brian/ProjectEngineer/99.temp/_skeleton_build
 
 ## 顶层结构
 
@@ -35,6 +35,7 @@
 | 环境 | 01.src/envlists/ |
 | 代码审计 | 01.src/script/AUDIT.md |
 | 数据索引 | 04.RAWDATA/00.manifest/README.md |
+| run 入口 | 01.src/script/lib/run_wrapper.sh |
 
 ## 当前阶段
 

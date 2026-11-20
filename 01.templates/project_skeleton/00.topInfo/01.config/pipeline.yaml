@@ -1,19 +1,29 @@
-# Method parameters for project_skeleton. No absolute paths here.
+# Method parameters for project_skeleton.
+# Do not put absolute paths here; paths belong to paths_<host>.yaml.
+
 project:
   name: project_skeleton
   workflow: 2026-11-20_workflow_v1.md
   seed: 20260101
 
 reference: {}
+
 candidate_filters: {}
+
 peptides: {}
+
 panel: {}
+
 tools:
   mhci: []
   mhcii: []
+
 scoring:
   external_thresholds: none
+
 ranking:
   provisional: true
+
 structure: {}
+
 design: {}

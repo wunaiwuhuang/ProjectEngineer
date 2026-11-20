@@ -13,9 +13,14 @@ execution:
   io_bound_host: {{IO_HOST}}
   cpu_bound_host: {{CPU_HOST}}
   gpu_host: {{GPU_HOST}}
+  # G-EXE-01: measure once on first deployment, then replace null with real values.
+  #   sequential write : dd if=/dev/zero of=./_w bs=1M count=1024 oflag=direct
+  #   small-file write : time (for i in $(seq 1 2000); do : > ./_s/$i; done)
+  #   NFS client write : repeat on the compute node and keep both numbers
   measured:
     io_host_write_mb_s: null
     cpu_host_nfs_write_mb_s: null
+    io_host_small_files_per_s: null
 
 dirs:
   topinfo: 00.topInfo
@@ -38,6 +43,7 @@ config:
 
 stages:
   "00": 00.rawdata
+  "01": 01.analysis_example
 
 envs: {}
 

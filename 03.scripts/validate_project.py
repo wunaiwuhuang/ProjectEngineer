@@ -69,10 +69,12 @@ def check_dirs(root):
             add("PASS", "G-LAY-02", "01.src subdir exists: " + name)
         else:
             add("FAIL", "G-LAY-02", "missing 01.src subdir: " + name)
-    if os.path.isdir(os.path.join(root, "05.results", "99.archive")):
-        add("PASS", "G-LAY-11", "05.results/99.archive exists")
-    else:
-        add("FAIL", "G-LAY-11", "missing 05.results/99.archive")
+    for name in ("01.src/script/99.archive", "05.results/99.archive",
+                 "00.topInfo/99.history"):
+        if os.path.isdir(os.path.join(root, name)):
+            add("PASS", "G-LAY-11", "archive dir exists: " + name)
+        else:
+            add("FAIL", "G-LAY-11", "missing archive dir: " + name)
 
 
 def check_docs(root):
@@ -118,6 +120,11 @@ def check_stages(root):
         add("PASS", "G-LAY-05", "lib/ exists and is unnumbered")
     else:
         add("FAIL", "G-LAY-05", "missing lib/")
+    if os.path.isfile(os.path.join(script, "lib", "run_wrapper.sh")):
+        add("PASS", "G-RUN-13", "lib/run_wrapper.sh exists")
+    else:
+        add("WARN", "G-RUN-13",
+            "missing lib/run_wrapper.sh; run six-piece records must be written by hand")
 
     if not os.path.isdir(os.path.join(script, "00.rawdata")):
         add("FAIL", "G-LAY-03", "missing 00.rawdata stage")
@@ -139,7 +146,9 @@ def check_stages(root):
         if name in ("lib", "00.lib", "99.archive"):
             continue
         if not STAGE_RE.match(name):
-            add("FAIL", "G-LAY-07", "bad stage dir name: " + name)
+            add("FAIL", "G-LAY-07",
+                "bad stage dir name: " + name +
+                " (two digits only; insert a script like 02b.verb_noun.py inside an existing stage)")
             continue
         stages.append(name)
 

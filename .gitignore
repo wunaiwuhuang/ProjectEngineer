@@ -1,0 +1,6 @@
+# Scratch space: golden test and refresh_skeleton work here.
+99.temp/
+
+# Python bytecode
+__pycache__/
+*.pyc
