@@ -1,4 +1,4 @@
 # 02.envs
 
-运行时环境。一个用途一个环境；共享优先，冲突才隔离。
-详细版本记录到 01.src/envlists/。
+Runtime environments. One environment per purpose; prefer shared environments and isolate only on conflict.
+Record detailed versions in 01.src/envlists/.

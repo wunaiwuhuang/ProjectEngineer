@@ -1,43 +1,43 @@
 # 00.rawdata
 
-流程版本：v1（2026-11-20）
-详细方法：00.topInfo/02.activedoc/2026-11-20_workflow_v1.md 第 4.1 节
+Workflow version: v1 (2026-12-03)
+Detailed method: section 4.1 of 00.topInfo/02.activedoc/2026-12-03_workflow_v1.md
 
-## 目的
+## Purpose
 
-获取、转换、校验、登记原始数据。
+Acquire, convert, verify, and register raw data.
 
-## 输入
+## Inputs
 
-外部来源与手工拷贝：TODO（URL / 上游路径 / release id / 谁放的 / 如何校验）
+External sources and manual copies: TODO (URL / upstream path / release id / who placed it / how to verify)
 
-## 输出
+## Outputs
 
-数据本体 → 04.RAWDATA/<dataset>/；run 与校验报告 → 05.results/00.rawdata/；索引 → 04.RAWDATA/00.manifest/README.md
+Data itself -> 04.RAWDATA/<dataset>/; runs and validation reports -> 05.results/00.rawdata/; index -> 04.RAWDATA/00.manifest/README.md
 
-## 主机
+## Host
 
 hpc02
 
-## 完成标准
+## Done criteria
 
-每个数据集在 manifest 有来源、日期、md5、行数；文件齐全、校验通过、下游能直接读。
+Every dataset has source, date, md5, and row count in the manifest; files are complete, verification passes, and downstream can read them directly.
 
-## 脚本
+## Scripts
 
-| 脚本 | 作用 | 状态 |
+| Script | Purpose | Status |
 |---|---|---|
-| （待实现） | — | 待实现 |
+| (to be implemented) | — | To be implemented |
 
-## 当前状态（2026-11-20）
+## Current status (2026-12-03)
 
-待实现。
+To be implemented.
 
-## 约定
+## Conventions
 
-- 路径从 00.topInfo/01.config/ 读取，不写死。
-- 唯一入口：`bash 01.src/script/lib/run_wrapper.sh 00.rawdata <script> [args...]`；
-  不在本目录复制 wrapper。
-- 日志写 01.src/logs/YYYYMMDD_HHMMSS-00.rawdata-<script>.log。
-- 每次执行生成 run 目录，不覆盖历史；run 结构见 General 08。
-- 新增或修改脚本时同步更新本目录 AUDIT.md 与 01.src/script/AUDIT.md。
+- Read paths from 00.topInfo/01.config/; do not hard-code them.
+- Single entry point: `bash 01.src/script/lib/run_wrapper.sh 00.rawdata <script> [args...]`;
+  do not copy the wrapper into this directory.
+- Write logs to 01.src/logs/YYYYMMDD_HHMMSS-00.rawdata-<script>.log.
+- Every execution creates a run directory; never overwrite history. See General 08 for the run structure.
+- When adding or modifying a script, update this directory's AUDIT.md and 01.src/script/AUDIT.md.

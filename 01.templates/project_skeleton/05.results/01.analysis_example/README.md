@@ -1,4 +1,4 @@
-# 01.analysis_example（结果）
+# 01.analysis_example (results)
 
-对应 01.src/script/01.analysis_example/。
-存放该阶段的输出与 runs/。
+Corresponds to 01.src/script/01.analysis_example/.
+Holds the stage's outputs and runs/.

@@ -1,24 +1,24 @@
 # PROGRESS
 
-按日期追加，只记事实：做到哪个阶段、哪个 run、结论、阻塞。
-流程定义见 `CURRENT.md` 指向的版本文件。
+Append by date; record facts only: which stage, which run, conclusion, blockers.
+The process definition is in the version file pointed to by `CURRENT.md`.
 
 ---
 
-## 2026-11-20
+## 2026-12-03
 
-**已完成**
+**Completed**
 
-- 项目骨架建立。
+- Project skeleton created.
 
-**结论**
+**Conclusion**
 
-- 无。
+- None.
 
-**下一步**
+**Next steps**
 
-- 填写 00.rawdata 的来源与校验。
+- Fill in the source and verification for 00.rawdata.
 
-**阻塞**
+**Blockers**
 
-- 无。
+- None.

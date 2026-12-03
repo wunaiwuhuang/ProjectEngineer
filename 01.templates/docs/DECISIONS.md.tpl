@@ -1,9 +1,9 @@
 # DECISIONS
 
-单项决策日志。每条记录：背景、选项、决定、理由、影响、日期。
-流程层级的改动另见 `CURRENT.md` 指向的 workflow 版本。
+Decision log. Each entry records: background, options, decision, rationale, impact, and date.
+Process-level changes are documented in the workflow version pointed to by `CURRENT.md`.
 
-| ID | 日期 | 决策 | 影响阶段 |
+| ID | Date | Decision | Affected stages |
 |---|---|---|---|
 | D001 | {{DATE}} | {{SUMMARY}} | {{STAGES}} |
 
@@ -11,10 +11,10 @@
 
 ## D001 · {{TITLE}}
 
-- **背景**：{{BACKGROUND}}
-- **选项**：
+- **Background**: {{BACKGROUND}}
+- **Options**:
   A. {{OPTION_A}}
   B. {{OPTION_B}}
-- **决定**：{{DECISION}}
-- **理由**：{{RATIONALE}}
-- **影响**：{{IMPACT}}
+- **Decision**: {{DECISION}}
+- **Rationale**: {{RATIONALE}}
+- **Impact**: {{IMPACT}}

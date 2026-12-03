@@ -1,43 +1,43 @@
 # {{STAGE}}
 
-流程版本：{{WORKFLOW_VERSION}}（{{DATE}}）
-详细方法：00.topInfo/02.activedoc/{{WORKFLOW_FILE}} 第 {{SECTION}} 节
+Workflow version: {{WORKFLOW_VERSION}} ({{DATE}})
+Detailed method: section {{SECTION}} of 00.topInfo/02.activedoc/{{WORKFLOW_FILE}}
 
-## 目的
+## Purpose
 
 {{PURPOSE}}
 
-## 输入
+## Inputs
 
 {{INPUTS}}
 
-## 输出
+## Outputs
 
 {{OUTPUTS}}
 
-## 主机
+## Host
 
 {{HOST}}
 
-## 完成标准
+## Done criteria
 
 {{DONE_CRITERIA}}
 
-## 脚本
+## Scripts
 
-| 脚本 | 作用 | 状态 |
+| Script | Purpose | Status |
 |---|---|---|
-| {{SCRIPT}} | {{SCRIPT_PURPOSE}} | 待实现 |
+| {{SCRIPT}} | {{SCRIPT_PURPOSE}} | To be implemented |
 
-## 当前状态（{{DATE}}）
+## Current status ({{DATE}})
 
-待实现。
+To be implemented.
 
-## 约定
+## Conventions
 
-- 路径从 00.topInfo/01.config/ 读取，不写死。
-- 唯一入口：`bash 01.src/script/lib/run_wrapper.sh {{STAGE}} <script> [args...]`；
-  不在本目录复制 wrapper。
-- 日志写 01.src/logs/YYYYMMDD_HHMMSS-{{STAGE}}-<script>.log。
-- 每次执行生成 run 目录，不覆盖历史；run 结构见 General 08。
-- 新增或修改脚本时同步更新本目录 AUDIT.md 与 01.src/script/AUDIT.md。
+- Read paths from 00.topInfo/01.config/; do not hard-code them.
+- Single entry point: `bash 01.src/script/lib/run_wrapper.sh {{STAGE}} <script> [args...]`;
+  do not copy the wrapper into this directory.
+- Write logs to 01.src/logs/YYYYMMDD_HHMMSS-{{STAGE}}-<script>.log.
+- Every execution creates a run directory; never overwrite history. See General 08 for the run structure.
+- When adding or modifying a script, update this directory's AUDIT.md and 01.src/script/AUDIT.md.

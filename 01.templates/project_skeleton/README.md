@@ -1,43 +1,43 @@
 # project_skeleton
 
-> 状态：骨架已建立（2026-11-20）；00.rawdata 待填，01 起待实现。
-> 遵循：ProjectEngineer v2（2026-11-20）
-> 根目录：/storage3/kwonschullab/Brian/ProjectEngineer/99.temp/_skeleton_build
+> Status: skeleton created (2026-12-03); 00.rawdata to be filled, 01 onward to be implemented.
+> Follows: ProjectEngineer v2 (2026-11-20)
+> Root: /storage3/kwonschullab/Brian/ProjectEngineer/99.temp/_skeleton_build
 
-## 顶层结构
+## Top-level structure
 
-| 目录 | 用途 |
+| Directory | Purpose |
 |---|---|
-| 00.topInfo/ | 配置、活动文档、历史 |
-| 01.src/ | 代码、日志、环境清单 |
-| 02.envs/ | 运行时环境 |
-| 03.tools/ | 工具本体 |
-| 04.RAWDATA/ | 原始数据 |
-| 05.results/ | 结果 |
-| 99.temp/ | 临时文件 |
-| instruction/ | 可选：参考材料 |
+| 00.topInfo/ | Configuration, active documents, history |
+| 01.src/ | Code, logs, environment lists |
+| 02.envs/ | Runtime environments |
+| 03.tools/ | Tool binaries |
+| 04.RAWDATA/ | Raw data |
+| 05.results/ | Results |
+| 99.temp/ | Temporary files |
+| instruction/ | Optional: reference material |
 
-## 总原则
+## Overall principles
 
-1. 脊柱统一，插槽自由。
-2. 编号即执行顺序；下游依赖上游。
-3. 原始数据只增不改。
-4. 失败要响。
-5. 每个 stage 有 README + AUDIT。
+1. One spine, free slots.
+2. Numbering is execution order; downstream depends on upstream.
+3. Raw data is append-only.
+4. Fail loudly.
+5. Every stage has README + AUDIT.
 
-## 文档地图
+## Document map
 
-| 内容 | 位置 |
+| Content | Location |
 |---|---|
-| 当前流程 | 00.topInfo/02.activedoc/CURRENT.md |
-| 进度 | 00.topInfo/02.activedoc/PROGRESS.md |
-| 决策 | 00.topInfo/02.activedoc/DECISIONS.md |
-| 环境 | 01.src/envlists/ |
-| 代码审计 | 01.src/script/AUDIT.md |
-| 数据索引 | 04.RAWDATA/00.manifest/README.md |
-| run 入口 | 01.src/script/lib/run_wrapper.sh |
+| Current workflow | 00.topInfo/02.activedoc/CURRENT.md |
+| Progress | 00.topInfo/02.activedoc/PROGRESS.md |
+| Decisions | 00.topInfo/02.activedoc/DECISIONS.md |
+| Environment | 01.src/envlists/ |
+| Code audit | 01.src/script/AUDIT.md |
+| Data index | 04.RAWDATA/00.manifest/README.md |
+| Run entry point | 01.src/script/lib/run_wrapper.sh |
 
-## 当前阶段
+## Current stages
 
-- 00.rawdata：待填写来源与校验。
-- 01.analysis_example：示例阶段，待替换为真实分析。
+- 00.rawdata: source and verification to be filled.
+- 01.analysis_example: example stage; replace with the real analysis.

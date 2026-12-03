@@ -1,8 +1,8 @@
 # 01.config
 
-| 文件 | 作用 | 状态 |
+| File | Purpose | Status |
 |---|---|---|
-| paths_hpc02.yaml | 路径注册表 | active |
-| pipeline.yaml | 方法参数 | active |
+| paths_hpc02.yaml | Path registry | active |
+| pipeline.yaml | Method parameters | active |
 
-规则：路径只从这里读；改参数记 DECISIONS；改方法出新 workflow 版本。
+Rules: read paths only from here; record parameter changes in DECISIONS; create a new workflow version for method changes.

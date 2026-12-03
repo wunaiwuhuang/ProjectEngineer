@@ -1,3 +1,3 @@
 # 99.temp
 
-临时文件。可随时清空；不可再生的东西不得只存在这里。
+Temporary files. May be cleared at any time; nothing that cannot be regenerated may exist only here.

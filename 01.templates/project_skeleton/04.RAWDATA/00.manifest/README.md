@@ -1,7 +1,7 @@
-# 00.manifest · 数据索引
+# 00.manifest · Data index
 
-| 数据 | 来源 | 日期 | 位置 | md5 |
+| Data | Source | Date | Location | md5 |
 |---|---|---|---|---|
-| TODO | TODO | 2026-11-20 | TODO | TODO |
+| TODO | TODO | 2026-12-03 | TODO | TODO |
 
-规则：新增数据追加一行；删除要留痕。
+Rule: append one row per new dataset; deletions must leave a trace.

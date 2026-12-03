@@ -1,32 +1,32 @@
 # {{STAGE}} · AUDIT
 
-- 流程版本：{{WORKFLOW_VERSION}}（{{DATE}}）
-- 状态：待实现
-- 最近审计：{{DATE}}
+- Workflow version: {{WORKFLOW_VERSION}} ({{DATE}})
+- Status: To be implemented
+- Last audit: {{DATE}}
 
-## 脚本
+## Scripts
 
-| 脚本 | 用途 | 最近 run | 状态 |
+| Script | Purpose | Latest run | Status |
 |---|---|---|---|
-| {{SCRIPT}} | {{SCRIPT_PURPOSE}} | — | 待实现 |
+| {{SCRIPT}} | {{SCRIPT_PURPOSE}} | — | To be implemented |
 
-## 输入/输出核对
+## Input/output checks
 
-| 项 | 期望 | 实际 | 结论 |
+| Item | Expected | Actual | Conclusion |
 |---|---|---|---|
-| 输入文件数 | {{EXPECTED_INPUTS}} | — | — |
-| 输出行数 | {{EXPECTED_ROWS}} | — | — |
-| 缺失/空值 | 0 | — | — |
-| md5 | 已登记 | — | — |
+| Input file count | {{EXPECTED_INPUTS}} | — | — |
+| Output row count | {{EXPECTED_ROWS}} | — | — |
+| Missing/empty values | 0 | — | — |
+| md5 | Registered | — | — |
 
-## 已知问题
+## Known issues
 
-- 待实现，无。
+- To be implemented; none.
 
-## 修复记录
+## Fix history
 
-- 无。
+- None.
 
-## 下游注意
+## Downstream notes
 
-- 无。
+- None.

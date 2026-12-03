@@ -1,4 +1,4 @@
 # 03.tools
 
-工具本体。一个工具一个目录，附 PROJECT_NOTES.md；
-vendor 自带 README 保留不动。
+Tool binaries. One directory per tool with PROJECT_NOTES.md;
+keep the vendor's own README untouched.

@@ -75,8 +75,8 @@ HOST=$HOST
 WORKFLOW_FILE=$WF
 WORKFLOW_VERSION=v1
 VERSION=v1
-PREVIOUS=无
-SOURCE=无（首版）
+PREVIOUS=none
+SOURCE=none (first version)
 HOSTS=$HOST
 GOAL=TODO
 NOT_DOING=TODO
@@ -90,25 +90,25 @@ INPUTS=TODO
 OUTPUTS=TODO
 METHOD=TODO
 DONE=TODO
-OLD=无
-NEW=无
-REASON=无
-LIMITATION=无
+OLD=none
+NEW=none
+REASON=none
+LIMITATION=none
 TERM=TODO
 DEFINITION=TODO
-ITEM=项目骨架建立。
-CONCLUSION=无。
-NEXT=填写 00.rawdata 的来源与校验。
-BLOCKER=无。
-SUMMARY=采用 ProjectEngineer 规范
-TITLE=采用 ProjectEngineer 规范
-BACKGROUND=新项目启动，需要统一的目录、文档、配置、运行规范。
-OPTION_A=从零自建目录
-OPTION_B=遵循 ProjectEngineer（选定）
-DECISION=遵循 ProjectEngineer v2（2026-11-20）
-RATIONALE=统一结构，便于交接与复现
-IMPACT=目录、文档、run、审计按 General 执行
-STAGES=全部
+ITEM=Project skeleton created.
+CONCLUSION=None.
+NEXT=Fill in the source and verification for 00.rawdata.
+BLOCKER=None.
+SUMMARY=Adopt the ProjectEngineer specification
+TITLE=Adopt the ProjectEngineer specification
+BACKGROUND=A new project starts and needs uniform directory, documentation, configuration, and run conventions.
+OPTION_A=Build directories from scratch
+OPTION_B=Follow ProjectEngineer (selected)
+DECISION=Follow ProjectEngineer v2 (2026-11-20)
+RATIONALE=Uniform structure for easier handover and reproducibility
+IMPACT=Directories, documents, runs, and audits follow General
+STAGES=All
 SHARED_FS=""
 FS_OWNER_HOST=""
 IO_HOST=""
@@ -130,145 +130,145 @@ copy_tpl run/run_wrapper.sh.tpl "01.src/script/lib/run_wrapper.sh"
 write "README.md" <<'EOF'
 # {{PROJECT_NAME}}
 
-> 状态：骨架已建立（{{DATE}}）；00.rawdata 待填，01 起待实现。
-> 遵循：ProjectEngineer v2（2026-11-20）
-> 根目录：{{PROJECT_ROOT}}
+> Status: skeleton created ({{DATE}}); 00.rawdata to be filled, 01 onward to be implemented.
+> Follows: ProjectEngineer v2 (2026-11-20)
+> Root: {{PROJECT_ROOT}}
 
-## 顶层结构
+## Top-level structure
 
-| 目录 | 用途 |
+| Directory | Purpose |
 |---|---|
-| 00.topInfo/ | 配置、活动文档、历史 |
-| 01.src/ | 代码、日志、环境清单 |
-| 02.envs/ | 运行时环境 |
-| 03.tools/ | 工具本体 |
-| 04.RAWDATA/ | 原始数据 |
-| 05.results/ | 结果 |
-| 99.temp/ | 临时文件 |
-| instruction/ | 可选：参考材料 |
+| 00.topInfo/ | Configuration, active documents, history |
+| 01.src/ | Code, logs, environment lists |
+| 02.envs/ | Runtime environments |
+| 03.tools/ | Tool binaries |
+| 04.RAWDATA/ | Raw data |
+| 05.results/ | Results |
+| 99.temp/ | Temporary files |
+| instruction/ | Optional: reference material |
 
-## 总原则
+## Overall principles
 
-1. 脊柱统一，插槽自由。
-2. 编号即执行顺序；下游依赖上游。
-3. 原始数据只增不改。
-4. 失败要响。
-5. 每个 stage 有 README + AUDIT。
+1. One spine, free slots.
+2. Numbering is execution order; downstream depends on upstream.
+3. Raw data is append-only.
+4. Fail loudly.
+5. Every stage has README + AUDIT.
 
-## 文档地图
+## Document map
 
-| 内容 | 位置 |
+| Content | Location |
 |---|---|
-| 当前流程 | 00.topInfo/02.activedoc/CURRENT.md |
-| 进度 | 00.topInfo/02.activedoc/PROGRESS.md |
-| 决策 | 00.topInfo/02.activedoc/DECISIONS.md |
-| 环境 | 01.src/envlists/ |
-| 代码审计 | 01.src/script/AUDIT.md |
-| 数据索引 | 04.RAWDATA/00.manifest/README.md |
-| run 入口 | 01.src/script/lib/run_wrapper.sh |
+| Current workflow | 00.topInfo/02.activedoc/CURRENT.md |
+| Progress | 00.topInfo/02.activedoc/PROGRESS.md |
+| Decisions | 00.topInfo/02.activedoc/DECISIONS.md |
+| Environment | 01.src/envlists/ |
+| Code audit | 01.src/script/AUDIT.md |
+| Data index | 04.RAWDATA/00.manifest/README.md |
+| Run entry point | 01.src/script/lib/run_wrapper.sh |
 
-## 当前阶段
+## Current stages
 
-- 00.rawdata：待填写来源与校验。
-- 01.analysis_example：示例阶段，待替换为真实分析。
+- 00.rawdata: source and verification to be filled.
+- 01.analysis_example: example stage; replace with the real analysis.
 EOF
 
 # ---------------------------------------------------------------- 00.topInfo
 write "00.topInfo/README.md" <<'EOF'
 # 00.topInfo
 
-| 子目录 | 用途 |
+| Subdirectory | Purpose |
 |---|---|
-| 01.config/ | 路径、参数、冻结表 |
-| 02.activedoc/ | 当前流程、进度、决策 |
-| 99.history/ | 旧版文档 |
+| 01.config/ | Paths, parameters, frozen tables |
+| 02.activedoc/ | Current workflow, progress, decisions |
+| 99.history/ | Old document versions |
 
-原则：配置是唯一参数源；活动文档保持最新；历史只增不改。
+Principle: configuration is the single source of parameters; active documents stay current; history is append-only.
 EOF
 
 write "00.topInfo/01.config/README.md" <<'EOF'
 # 01.config
 
-| 文件 | 作用 | 状态 |
+| File | Purpose | Status |
 |---|---|---|
-| paths_{{HOST}}.yaml | 路径注册表 | active |
-| pipeline.yaml | 方法参数 | active |
+| paths_{{HOST}}.yaml | Path registry | active |
+| pipeline.yaml | Method parameters | active |
 
-规则：路径只从这里读；改参数记 DECISIONS；改方法出新 workflow 版本。
+Rules: read paths only from here; record parameter changes in DECISIONS; create a new workflow version for method changes.
 EOF
 
 write "00.topInfo/02.activedoc/README.md" <<'EOF'
 # 02.activedoc
 
-核心（不得改名）：
+Core files (must not be renamed):
 - CURRENT.md
 - PROGRESS.md
 - DECISIONS.md
 - YYYY-MM-DD_workflow_vN.md
 
-扩展（带前缀）：MEETING_ / HANDOVER_ / CROSS_SERVER_ / MAINT_ / NOTE_。
+Extensions (use a prefix): MEETING_ / HANDOVER_ / CROSS_SERVER_ / MAINT_ / NOTE_.
 EOF
 
 write "00.topInfo/99.history/README.md" <<'EOF'
 # 99.history
 
-旧版 workflow、旧技术文档、历史审计。只增不改。
+Old workflow versions, old technical documents, historical audits. Append-only.
 EOF
 
 # ---------------------------------------------------------------- 01.src
 write "01.src/README.md" <<'EOF'
 # 01.src
 
-| 子目录 | 用途 |
+| Subdirectory | Purpose |
 |---|---|
-| script/ | 代码，按执行顺序编号 |
-| logs/ | 日志 |
-| envlists/ | 环境与版本清单 |
+| script/ | Code, numbered by execution order |
+| logs/ | Logs |
+| envlists/ | Environment and version lists |
 
-原则：代码只从这里运行；日志必须落盘；环境清单必须可复现。
+Principles: run code only from here; logs must be written to disk; environment lists must be reproducible.
 EOF
 
 write "01.src/script/README.md" <<'EOF'
 # 01.src/script
 
-| 目录 | 任务 |
+| Directory | Task |
 |---|---|
-| lib/ | 公共库（不编号）+ run_wrapper.sh |
-| 00.rawdata/ | 数据获取/整理/登记（强制） |
-| 01.analysis_example/ | 示例分析阶段 |
-| 99.archive/ | 归档旧脚本（只增不改） |
+| lib/ | Shared library (unnumbered) + run_wrapper.sh |
+| 00.rawdata/ | Data acquisition/organization/registration (mandatory) |
+| 01.analysis_example/ | Example analysis stage |
+| 99.archive/ | Archived old scripts (append-only) |
 
-规则：
-1. 分析从 01 开始；00 只给 rawdata。
-2. 代码与 05.results 同名同号。
-3. 每个 stage 有 README + AUDIT。
-4. 下游依赖上游。
-5. 阶段目录只用两位数字，字母后缀只用于脚本名。
+Rules:
+1. Analysis starts at 01; 00 is reserved for rawdata.
+2. Code and 05.results use the same name and number.
+3. Every stage has README + AUDIT.
+4. Downstream depends on upstream.
+5. Stage directories use two digits only; letter suffixes are for script names only.
 EOF
 
 write "01.src/script/AUDIT.md" <<'EOF'
-# 代码审计汇总
+# Code audit summary
 
-| 阶段 | 目录 | 脚本数 | 状态 |
+| Stage | Directory | Script count | Status |
 |---|---|---|---|
-| — | lib/ | 1 | 骨架 |
-| 00 | 00.rawdata/ | 0 | 待实现 |
-| 01 | 01.analysis_example/ | 0 | 待实现 |
+| — | lib/ | 1 | Skeleton |
+| 00 | 00.rawdata/ | 0 | To be implemented |
+| 01 | 01.analysis_example/ | 0 | To be implemented |
 
-| 脚本 | 用途 | 最近审计 | 备注 |
+| Script | Purpose | Last audit | Notes |
 |---|---|---|---|
-| lib/__init__.py | 包声明 | {{DATE}} | — |
-| lib/run_wrapper.sh | run 六件套入口 | {{DATE}} | 所有阶段共用 |
+| lib/__init__.py | Package declaration | {{DATE}} | — |
+| lib/run_wrapper.sh | Entry point for the six-file run record | {{DATE}} | Shared by all stages |
 EOF
 
 write "01.src/script/lib/README.md" <<'EOF'
 # lib
 
-公共库：io / logging / run / peptide / cache / stats / validate。
-不编号、不产生 05.results/lib/。
-业务脚本用 `from lib import ...`。
+Shared library: io / logging / run / peptide / cache / stats / validate.
+Unnumbered; does not produce 05.results/lib/.
+Business scripts use `from lib import ...`.
 
-`run_wrapper.sh` 是 run 目录、日志、status 的唯一入口，所有阶段共用一份：
+`run_wrapper.sh` is the single entry point for run directories, logs, and status; all stages share one copy:
 
 ```bash
 bash 01.src/script/lib/run_wrapper.sh <stage> <script> [args...]
@@ -285,105 +285,105 @@ __version__ = "0.1.0"
 EOF
 
 write "01.src/script/99.archive/README.md" <<'EOF'
-# 99.archive（代码）
+# 99.archive (code)
 
-归档旧脚本。只增不改；被归档的编号不复用。
+Archive old scripts. Append-only; archived numbers are not reused.
 EOF
 
 write "01.src/logs/README.md" <<'EOF'
 # logs
 
-命名：YYYYMMDD_HHMMSS-<stage>-<script>.log
-每次执行一个文件；失败也保留。
+Naming: YYYYMMDD_HHMMSS-<stage>-<script>.log
+One file per execution; keep failures too.
 EOF
 
 write "01.src/envlists/README.md" <<'EOF'
 # envlists
 
-记录每个环境的版本、来源、安装命令、校验和。按 General `G-ENV-03` 执行。
+Record each environment's version, source, install command, and checksum. Follow General `G-ENV-03`.
 EOF
 
 # ---------------------------------------------------------------- 02/03
 write "02.envs/README.md" <<'EOF'
 # 02.envs
 
-运行时环境。一个用途一个环境；共享优先，冲突才隔离。
-详细版本记录到 01.src/envlists/。
+Runtime environments. One environment per purpose; prefer shared environments and isolate only on conflict.
+Record detailed versions in 01.src/envlists/.
 EOF
 
 write "03.tools/README.md" <<'EOF'
 # 03.tools
 
-工具本体。一个工具一个目录，附 PROJECT_NOTES.md；
-vendor 自带 README 保留不动。
+Tool binaries. One directory per tool with PROJECT_NOTES.md;
+keep the vendor's own README untouched.
 EOF
 
 # ---------------------------------------------------------------- 04.RAWDATA
 write "04.RAWDATA/README.md" <<'EOF'
 # 04.RAWDATA
 
-原始数据，只增不改。
-每个数据集登记来源、日期、md5、行数；
-派生数据写 05.results，不写这里。
+Raw data; append-only.
+Register each dataset's source, date, md5, and row count;
+write derived data to 05.results, not here.
 EOF
 
 write "04.RAWDATA/00.manifest/README.md" <<'EOF'
-# 00.manifest · 数据索引
+# 00.manifest · Data index
 
-| 数据 | 来源 | 日期 | 位置 | md5 |
+| Data | Source | Date | Location | md5 |
 |---|---|---|---|---|
 | TODO | TODO | {{DATE}} | TODO | TODO |
 
-规则：新增数据追加一行；删除要留痕。
+Rule: append one row per new dataset; deletions must leave a trace.
 EOF
 
 # ---------------------------------------------------------------- 05.results
 write "05.results/README.md" <<'EOF'
 # 05.results
 
-| 目录 | 内容 |
+| Directory | Content |
 |---|---|
-| 00.rawdata/ | rawdata 的 run / 校验报告 |
-| 01.analysis_example/ | 示例阶段结果 |
-| 99.archive/ | 归档 |
+| 00.rawdata/ | rawdata runs / validation reports |
+| 01.analysis_example/ | Example stage results |
+| 99.archive/ | Archive |
 
-规则：与 01.src/script 同名同号；不覆盖历史。
+Rules: same name and number as 01.src/script; never overwrite history.
 EOF
 
 write "05.results/00.rawdata/README.md" <<'EOF'
-# 00.rawdata（结果）
+# 00.rawdata (results)
 
-对应 01.src/script/00.rawdata/。
-存放 run 目录、校验报告、manifest 副本；数据本体在 04.RAWDATA/。
+Corresponds to 01.src/script/00.rawdata/.
+Holds run directories, validation reports, and manifest copies; the data itself is in 04.RAWDATA/.
 EOF
 
 write "05.results/01.analysis_example/README.md" <<'EOF'
-# 01.analysis_example（结果）
+# 01.analysis_example (results)
 
-对应 01.src/script/01.analysis_example/。
-存放该阶段的输出与 runs/。
+Corresponds to 01.src/script/01.analysis_example/.
+Holds the stage's outputs and runs/.
 EOF
 
 write "05.results/99.archive/README.md" <<'EOF'
-# 99.archive（结果）
+# 99.archive (results)
 
-归档旧结果。只增不改。
+Archive old results. Append-only.
 EOF
 
 write "99.temp/README.md" <<'EOF'
 # 99.temp
 
-临时文件。可随时清空；不可再生的东西不得只存在这里。
+Temporary files. May be cleared at any time; nothing that cannot be regenerated may exist only here.
 EOF
 
 # ---------------------------------------------------------------- stage docs
 render_one stage/README.md.tpl "01.src/script/00.rawdata/README.md" \
     STAGE=00.rawdata SECTION=4.1 \
-    PURPOSE='获取、转换、校验、登记原始数据。' \
-    INPUTS='外部来源与手工拷贝：TODO（URL / 上游路径 / release id / 谁放的 / 如何校验）' \
-    OUTPUTS='数据本体 → 04.RAWDATA/<dataset>/；run 与校验报告 → 05.results/00.rawdata/；索引 → 04.RAWDATA/00.manifest/README.md' \
-    DONE_CRITERIA='每个数据集在 manifest 有来源、日期、md5、行数；文件齐全、校验通过、下游能直接读。' \
-    SCRIPT='（待实现）' SCRIPT_PURPOSE='—'
+    PURPOSE='Acquire, convert, verify, and register raw data.' \
+    INPUTS='External sources and manual copies: TODO (URL / upstream path / release id / who placed it / how to verify)' \
+    OUTPUTS='Data itself -> 04.RAWDATA/<dataset>/; runs and validation reports -> 05.results/00.rawdata/; index -> 04.RAWDATA/00.manifest/README.md' \
+    DONE_CRITERIA='Every dataset has source, date, md5, and row count in the manifest; files are complete, verification passes, and downstream can read them directly.' \
+    SCRIPT='(to be implemented)' SCRIPT_PURPOSE='—'
 
 render_one stage/AUDIT.md.tpl "01.src/script/00.rawdata/AUDIT.md" \
     STAGE=00.rawdata EXPECTED_INPUTS='—' EXPECTED_ROWS='—' \
@@ -392,7 +392,7 @@ render_one stage/AUDIT.md.tpl "01.src/script/00.rawdata/AUDIT.md" \
 render_one stage/README.md.tpl "01.src/script/01.analysis_example/README.md" \
     STAGE=01.analysis_example SECTION=4.2 \
     PURPOSE=TODO INPUTS=TODO OUTPUTS=TODO DONE_CRITERIA=TODO \
-    SCRIPT='（待实现）' SCRIPT_PURPOSE='—'
+    SCRIPT='(to be implemented)' SCRIPT_PURPOSE='—'
 
 render_one stage/AUDIT.md.tpl "01.src/script/01.analysis_example/AUDIT.md" \
     STAGE=01.analysis_example EXPECTED_INPUTS='—' EXPECTED_ROWS='—' \

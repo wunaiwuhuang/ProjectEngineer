@@ -1,32 +1,32 @@
 # 00.rawdata · AUDIT
 
-- 流程版本：v1（2026-11-20）
-- 状态：待实现
-- 最近审计：2026-11-20
+- Workflow version: v1 (2026-12-03)
+- Status: To be implemented
+- Last audit: 2026-12-03
 
-## 脚本
+## Scripts
 
-| 脚本 | 用途 | 最近 run | 状态 |
+| Script | Purpose | Latest run | Status |
 |---|---|---|---|
-| — | — | — | 待实现 |
+| — | — | — | To be implemented |
 
-## 输入/输出核对
+## Input/output checks
 
-| 项 | 期望 | 实际 | 结论 |
+| Item | Expected | Actual | Conclusion |
 |---|---|---|---|
-| 输入文件数 | — | — | — |
-| 输出行数 | — | — | — |
-| 缺失/空值 | 0 | — | — |
-| md5 | 已登记 | — | — |
+| Input file count | — | — | — |
+| Output row count | — | — | — |
+| Missing/empty values | 0 | — | — |
+| md5 | Registered | — | — |
 
-## 已知问题
+## Known issues
 
-- 待实现，无。
+- To be implemented; none.
 
-## 修复记录
+## Fix history
 
-- 无。
+- None.
 
-## 下游注意
+## Downstream notes
 
-- 无。
+- None.

@@ -1,9 +1,9 @@
-# 生成物，不要手改
+# Generated file: do not edit by hand
 
-本目录是 `03.scripts/bootstrap_project.sh` 的输出快照，
-由 `03.scripts/refresh_skeleton.sh` 重建，用于浏览目标结构与 golden 比对。
+This directory is the output snapshot of `03.scripts/bootstrap_project.sh`,
+rebuilt by `03.scripts/refresh_skeleton.sh` for browsing the target structure and for golden comparison.
 
-要改骨架：改 `01.templates/` 或 `03.scripts/bootstrap_project.sh`，然后：
+To change the skeleton, edit `01.templates/` or `03.scripts/bootstrap_project.sh`, then:
 
 ```bash
 bash 03.scripts/refresh_skeleton.sh

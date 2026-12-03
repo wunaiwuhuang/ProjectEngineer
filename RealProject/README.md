@@ -1,15 +1,15 @@
 # RealProject
 
-教学案例库。**不是项目台账**：不记录任何真实项目的路径、run、结果、决策或偏差。
+Teaching case library. **This is not a project ledger**: it records no real project paths, runs, results, decisions, or deviations.
 
-| 案例 | 演示内容 |
+| Case | What it demonstrates |
 |---|---|
-| `case01_cas13b_immune` | 九阶段 Cas13b 类流程：目录、文档、配置、阶段契约、数据/run、常见教训、验证 |
+| `case01_cas13b_immune` | A nine-stage Cas13b-like workflow: layout, documents, configuration, stage contracts, data/runs, common lessons, validation |
 
-## 规则
+## Rules
 
-1. 案例只实例化 `00.general/`，不产生新规则。
-2. 案例中的路径、主机名、行数、md5 都是占位或示意，不对应任何真实项目。
-3. 真实项目的状态、run、日志、决策与偏差，由该项目自己的
-   `DECISIONS.md`、`AUDIT.md`、`STATUS.md` 维护。
-4. 新增案例时同步更新本表。
+1. Cases only instantiate `00.general/`; they do not create new rules.
+2. Paths, host names, row counts, and md5 values in cases are placeholders or illustrative, and do not correspond to any real project.
+3. Real project state, runs, logs, decisions, and deviations are maintained by that project's own
+   `DECISIONS.md`, `AUDIT.md`, and `STATUS.md`.
+4. Update this table when adding a case.

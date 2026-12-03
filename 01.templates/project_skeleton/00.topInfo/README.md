@@ -1,9 +1,9 @@
 # 00.topInfo
 
-| 子目录 | 用途 |
+| Subdirectory | Purpose |
 |---|---|
-| 01.config/ | 路径、参数、冻结表 |
-| 02.activedoc/ | 当前流程、进度、决策 |
-| 99.history/ | 旧版文档 |
+| 01.config/ | Paths, parameters, frozen tables |
+| 02.activedoc/ | Current workflow, progress, decisions |
+| 99.history/ | Old document versions |
 
-原则：配置是唯一参数源；活动文档保持最新；历史只增不改。
+Principle: configuration is the single source of parameters; active documents stay current; history is append-only.

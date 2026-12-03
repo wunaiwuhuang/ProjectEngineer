@@ -1,54 +1,54 @@
 # case01_cas13b_immune
 
-> **教学案例，不对应任何真实项目。** 路径、主机、数字、md5 均为占位或示意。
-> 用途：演示如何把 `00.general/` 落到一个九阶段计算项目。
+> **Teaching case; it does not correspond to any real project.** Paths, hosts, numbers, and md5 values are placeholders or illustrative.
+> Purpose: demonstrate how to apply `00.general/` to a nine-stage computational project.
 
-## 场景
+## Scenario
 
-一个 Cas13b 类蛋白的发现与免疫原性评估流程：
+A workflow for discovering a Cas13b-like protein and evaluating its immunogenicity:
 
 ```
-rawdata 冻结 -> panel -> 候选 -> 肽段 -> 打分 -> 注释 -> 排序 -> 结构 -> 设计
+rawdata freeze -> panel -> candidates -> peptides -> scoring -> annotation -> ranking -> structure -> design
 ```
 
-阶段名与脚本名只用于示意；真实项目可以按自己的科学问题替换。
+Stage and script names are illustrative only; a real project can replace them according to its scientific question.
 
-## 演示哪些规则
+## Which rules are demonstrated
 
-| 主题 | 规则 |
+| Topic | Rules |
 |---|---|
-| 顶层目录与 `00.rawdata` | G-LAY-01 / 02 / 03 / 04 |
-| 公共库不编号 | G-LAY-05 |
-| 代码/结果镜像 | G-LAY-06 |
-| 文档与 CURRENT | G-DOC-01 / 02 / 03 / 07 / 08 / 09 |
-| 配置与冻结表 | G-CFG-01 / 02 / 03 / 05 / 06 |
-| 数据只增不改 | G-DAT-01 / 02 / 03 / 05 |
-| run 六件套 | G-RUN-01 / 02 / 04 / 05 / 06 |
-| 执行位置 | G-EXE-01 / 02 |
-| 审计 | G-QA-01 / 03 / 07 |
+| Top-level directories and `00.rawdata` | G-LAY-01 / 02 / 03 / 04 |
+| Shared library is unnumbered | G-LAY-05 |
+| Code/results mirror | G-LAY-06 |
+| Documents and CURRENT | G-DOC-01 / 02 / 03 / 07 / 08 / 09 |
+| Configuration and frozen tables | G-CFG-01 / 02 / 03 / 05 / 06 |
+| Raw data is append-only | G-DAT-01 / 02 / 03 / 05 |
+| Six-file run record | G-RUN-01 / 02 / 04 / 05 / 06 |
+| Execution location | G-EXE-01 / 02 |
+| Audit | G-QA-01 / 03 / 07 |
 
-## 怎么读
+## How to read
 
-1. 先读 `00.general/01.principles.md` 与 `00.general/02.layout.md`。
-2. 按 `01.layout.md` 看骨架。
-3. 按 `02.documents.md`、`03.config.md` 看文档与配置。
-4. 按 `04.stages.md`、`05.data_runs.md` 看执行契约。
-5. 最后读 `06.lessons.md` 与 `07.validation.md`。
+1. Read `00.general/01.principles.md` and `00.general/02.layout.md` first.
+2. Inspect the skeleton according to `01.layout.md`.
+3. Read documents and configuration according to `02.documents.md` and `03.config.md`.
+4. Read execution contracts according to `04.stages.md` and `05.data_runs.md`.
+5. Finish with `06.lessons.md` and `07.validation.md`.
 
-## 文件
+## Files
 
-| 文件 | 内容 |
+| File | Content |
 |---|---|
-| `01.layout.md` | 目录树与逐条对照 |
-| `02.documents.md` | CURRENT / PROGRESS / DECISIONS / workflow 的写法 |
-| `03.config.md` | paths / pipeline 的字段与设计理由 |
-| `04.stages.md` | 九阶段契约与脚本示例 |
-| `05.data_runs.md` | 数据分层、manifest 与 run 六件套 |
-| `06.lessons.md` | 常见教训与反模式 |
-| `07.validation.md` | 如何验证一个新项目 |
+| `01.layout.md` | Directory tree and rule-by-rule mapping |
+| `02.documents.md` | How to write CURRENT / PROGRESS / DECISIONS / workflow |
+| `03.config.md` | Fields and design rationale for paths / pipeline |
+| `04.stages.md` | Nine-stage contracts and script examples |
+| `05.data_runs.md` | Data layers, manifest, and the six-file run record |
+| `06.lessons.md` | Common lessons and anti-patterns |
+| `07.validation.md` | How to validate a new project |
 
-## 边界
+## Boundaries
 
-- 案例不产生新规则；需要新规则时先改 `00.general/`。
-- 案例不记录任何真实项目的状态、run、结果、决策或偏差。
-- 真实项目的台账在它自己的 `DECISIONS.md`、`AUDIT.md`、`STATUS.md` 里。
+- Cases do not create new rules; when a new rule is needed, change `00.general/` first.
+- Cases do not record any real project's state, runs, results, decisions, or deviations.
+- A real project's ledger lives in its own `DECISIONS.md`, `AUDIT.md`, and `STATUS.md`.

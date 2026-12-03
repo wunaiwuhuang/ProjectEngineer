@@ -1,20 +1,20 @@
 # DECISIONS
 
-单项决策日志。每条记录：背景、选项、决定、理由、影响、日期。
-流程层级的改动另见 `CURRENT.md` 指向的 workflow 版本。
+Decision log. Each entry records: background, options, decision, rationale, impact, and date.
+Process-level changes are documented in the workflow version pointed to by `CURRENT.md`.
 
-| ID | 日期 | 决策 | 影响阶段 |
+| ID | Date | Decision | Affected stages |
 |---|---|---|---|
-| D001 | 2026-11-20 | 采用 ProjectEngineer 规范 | 全部 |
+| D001 | 2026-12-03 | Adopt the ProjectEngineer specification | All |
 
 ---
 
-## D001 · 采用 ProjectEngineer 规范
+## D001 · Adopt the ProjectEngineer specification
 
-- **背景**：新项目启动，需要统一的目录、文档、配置、运行规范。
-- **选项**：
-  A. 从零自建目录
-  B. 遵循 ProjectEngineer（选定）
-- **决定**：遵循 ProjectEngineer v2（2026-11-20）
-- **理由**：统一结构，便于交接与复现
-- **影响**：目录、文档、run、审计按 General 执行
+- **Background**: A new project starts and needs uniform directory, documentation, configuration, and run conventions.
+- **Options**:
+  A. Build directories from scratch
+  B. Follow ProjectEngineer (selected)
+- **Decision**: Follow ProjectEngineer v2 (2026-11-20)
+- **Rationale**: Uniform structure for easier handover and reproducibility
+- **Impact**: Directories, documents, runs, and audits follow General

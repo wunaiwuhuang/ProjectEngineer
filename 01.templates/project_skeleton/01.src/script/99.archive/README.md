@@ -1,3 +1,3 @@
-# 99.archive（代码）
+# 99.archive (code)
 
-归档旧脚本。只增不改；被归档的编号不复用。
+Archive old scripts. Append-only; archived numbers are not reused.

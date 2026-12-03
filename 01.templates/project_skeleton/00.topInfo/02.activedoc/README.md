@@ -1,9 +1,9 @@
 # 02.activedoc
 
-核心（不得改名）：
+Core files (must not be renamed):
 - CURRENT.md
 - PROGRESS.md
 - DECISIONS.md
 - YYYY-MM-DD_workflow_vN.md
 
-扩展（带前缀）：MEETING_ / HANDOVER_ / CROSS_SERVER_ / MAINT_ / NOTE_。
+Extensions (use a prefix): MEETING_ / HANDOVER_ / CROSS_SERVER_ / MAINT_ / NOTE_.

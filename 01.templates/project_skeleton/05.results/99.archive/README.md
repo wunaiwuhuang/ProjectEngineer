@@ -1,3 +1,3 @@
-# 99.archive（结果）
+# 99.archive (results)
 
-归档旧结果。只增不改。
+Archive old results. Append-only.

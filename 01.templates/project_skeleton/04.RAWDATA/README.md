@@ -1,5 +1,5 @@
 # 04.RAWDATA
 
-原始数据，只增不改。
-每个数据集登记来源、日期、md5、行数；
-派生数据写 05.results，不写这里。
+Raw data; append-only.
+Register each dataset's source, date, md5, and row count;
+write derived data to 05.results, not here.

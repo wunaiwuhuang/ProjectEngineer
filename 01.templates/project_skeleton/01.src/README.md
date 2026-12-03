@@ -1,9 +1,9 @@
 # 01.src
 
-| 子目录 | 用途 |
+| Subdirectory | Purpose |
 |---|---|
-| script/ | 代码，按执行顺序编号 |
-| logs/ | 日志 |
-| envlists/ | 环境与版本清单 |
+| script/ | Code, numbered by execution order |
+| logs/ | Logs |
+| envlists/ | Environment and version lists |
 
-原则：代码只从这里运行；日志必须落盘；环境清单必须可复现。
+Principles: run code only from here; logs must be written to disk; environment lists must be reproducible.

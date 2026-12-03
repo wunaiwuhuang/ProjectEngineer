@@ -1,12 +1,12 @@
-# 代码审计汇总
+# Code audit summary
 
-| 阶段 | 目录 | 脚本数 | 状态 |
+| Stage | Directory | Script count | Status |
 |---|---|---|---|
-| — | lib/ | 1 | 骨架 |
-| 00 | 00.rawdata/ | 0 | 待实现 |
-| 01 | 01.analysis_example/ | 0 | 待实现 |
+| — | lib/ | 1 | Skeleton |
+| 00 | 00.rawdata/ | 0 | To be implemented |
+| 01 | 01.analysis_example/ | 0 | To be implemented |
 
-| 脚本 | 用途 | 最近审计 | 备注 |
+| Script | Purpose | Last audit | Notes |
 |---|---|---|---|
-| lib/__init__.py | 包声明 | 2026-11-20 | — |
-| lib/run_wrapper.sh | run 六件套入口 | 2026-11-20 | 所有阶段共用 |
+| lib/__init__.py | Package declaration | 2026-12-03 | — |
+| lib/run_wrapper.sh | Entry point for the six-file run record | 2026-12-03 | Shared by all stages |

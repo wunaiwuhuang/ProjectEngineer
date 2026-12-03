@@ -1,13 +1,13 @@
 # CURRENT
 
-当前生效流程：**`2026-11-20_workflow_v1.md`**
+Current workflow in effect: **`2026-12-03_workflow_v1.md`**
 
-| 项 | 值 |
+| Item | Value |
 |---|---|
-| 版本 | v1 |
-| 生效日期 | 2026-11-20 |
-| 上一版 | 无 |
-| 状态 | active |
-| 下一版触发条件 | 见 workflow 第 8 节 |
+| Version | v1 |
+| Effective date | 2026-12-03 |
+| Previous version | none |
+| Status | active |
+| Next-version trigger | See section 8 of the workflow |
 
-规则：本文件只做指针。流程内容以对应版本文件为准；换版时同时更新本文件。
+Rule: this file is a pointer only. The content of the corresponding version is authoritative; update this file when switching versions.
