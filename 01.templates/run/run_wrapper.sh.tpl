@@ -185,6 +185,8 @@ export PROJECT_ROOT="$ROOT"
 export RUN="$RUN"
 export RUN_ID="$RUN_ID"
 export RUN_LOG="$LOG"
+# Stage scripts import the shared library as `from lib import ...`.
+export PYTHONPATH="$ROOT/01.src/script${PYTHONPATH:+:$PYTHONPATH}"
 
 SECONDS=0
 "$PYTHON" "$SCRIPT" "$@" > "$LOG" 2>&1 &
