@@ -1,6 +1,9 @@
+> 语言：[中文](README.md) | [English](https://github.com/wunaiwuhuang/ProjectEngineer/blob/en/README.md)
+> 下载：[中文版 ZIP](https://github.com/wunaiwuhuang/ProjectEngineer/archive/refs/heads/main.zip) | [English ZIP](https://github.com/wunaiwuhuang/ProjectEngineer/archive/refs/heads/en.zip)
+
 # ProjectEngineer · 项目工程规范
 
-> 版本：2026-11-20（v1）
+> 版本：2026-11-20（v2）
 > 状态：active
 > 适用范围：HKUSBMS 计算项目
 
