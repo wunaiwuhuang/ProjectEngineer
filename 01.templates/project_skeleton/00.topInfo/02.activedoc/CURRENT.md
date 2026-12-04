@@ -1,11 +1,11 @@
 # CURRENT
 
-Current workflow in effect: **`2026-12-03_workflow_v1.md`**
+Current workflow in effect: **`2026-12-04_workflow_v1.md`**
 
 | Item | Value |
 |---|---|
 | Version | v1 |
-| Effective date | 2026-12-03 |
+| Effective date | 2026-12-04 |
 | Previous version | none |
 | Status | active |
 | Next-version trigger | See section 8 of the workflow |

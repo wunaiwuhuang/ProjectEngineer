@@ -8,5 +8,5 @@
 
 | Script | Purpose | Last audit | Notes |
 |---|---|---|---|
-| lib/__init__.py | Package declaration | 2026-12-03 | — |
-| lib/run_wrapper.sh | Entry point for the six-file run record | 2026-12-03 | Shared by all stages |
+| lib/__init__.py | Package declaration | 2026-12-04 | — |
+| lib/run_wrapper.sh | Entry point for the six-file run record | 2026-12-04 | Shared by all stages |

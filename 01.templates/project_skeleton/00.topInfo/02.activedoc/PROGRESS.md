@@ -5,7 +5,7 @@ The process definition is in the version file pointed to by `CURRENT.md`.
 
 ---
 
-## 2026-12-03
+## 2026-12-04
 
 **Completed**
 

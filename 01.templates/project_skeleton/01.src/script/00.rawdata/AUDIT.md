@@ -1,8 +1,8 @@
 # 00.rawdata · AUDIT
 
-- Workflow version: v1 (2026-12-03)
+- Workflow version: v1 (2026-12-04)
 - Status: To be implemented
-- Last audit: 2026-12-03
+- Last audit: 2026-12-04
 
 ## Scripts
 

@@ -13,3 +13,5 @@ Rules:
 3. Every stage has README + AUDIT.
 4. Downstream depends on upstream.
 5. Stage directories use two digits only; letter suffixes are for script names only.
+6. Each source file solves one independent problem; aim for 400 lines or fewer and a hard maximum of 800 lines.
+7. Public interfaces have docstrings/header comments; comments explain why, not what.

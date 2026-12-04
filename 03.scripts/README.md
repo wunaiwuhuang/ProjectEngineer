@@ -32,7 +32,7 @@ Next step after generation: fill in the source and verification fields in `01.sr
 ## validate
 
 ```bash
-python3 validate_project.py <project_root>
+python3 validate_project.py <project_root> [--no-yaml] [--no-code-size]
 ```
 
 Checks:
@@ -48,6 +48,7 @@ Checks:
 - G-DAT-02: 00.rawdata documents;
 - G-CFG-02/03: the eight required sections in paths and whether pipeline exists;
 - G-CFG-04: hard-coded paths in scripts (FAIL);
+- G-COD-18: source file line counts (>400 WARN, >800 FAIL, `99.archive/` excluded);
 - G-RUN-13: whether `lib/run_wrapper.sh` exists (missing is WARN only).
 
 Exit codes: 0 = PASS; 1 = at least one FAIL; 2 = argument error.
@@ -76,7 +77,8 @@ Run both after changing `01.templates/`, bootstrap, or the validator.
 - If `/tmp` is full (the hpc01 root partition once reached 100%), `mktemp` reports
   `No space left on device`. First `mkdir -p <project>/99.temp/tmp`, then run
   `TMPDIR=<project>/99.temp/tmp bash bootstrap_project.sh ...`.
-- Validation covers structural MUSTs only; it does not check scientific correctness.
+- Validation covers structural MUSTs only; it does not check scientific correctness. Comment quality and single responsibility still require manual review against G-COD-17/18.
 - `--no-yaml` skips the configuration key check when PyYAML is unavailable.
+- `--no-code-size` lets an existing project temporarily skip the 400/800-line check while it plans a split; new projects should not use it.
 - Run it before CI/commit for new projects; for existing projects, run it first and fill gaps from the output.
 - `99.temp/` and `__pycache__/` are ignored by `.gitignore`; golden-test artifacts do not enter version control.

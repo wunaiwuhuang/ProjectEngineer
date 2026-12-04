@@ -5,7 +5,7 @@ Process-level changes are documented in the workflow version pointed to by `CURR
 
 | ID | Date | Decision | Affected stages |
 |---|---|---|---|
-| D001 | 2026-12-03 | Adopt the ProjectEngineer specification | All |
+| D001 | 2026-12-04 | Adopt the ProjectEngineer specification | All |
 
 ---
 
@@ -15,6 +15,6 @@ Process-level changes are documented in the workflow version pointed to by `CURR
 - **Options**:
   A. Build directories from scratch
   B. Follow ProjectEngineer (selected)
-- **Decision**: Follow ProjectEngineer v2 (2026-11-20)
+- **Decision**: Follow ProjectEngineer v3 (2026-12-04)
 - **Rationale**: Uniform structure for easier handover and reproducibility
 - **Impact**: Directories, documents, runs, and audits follow General
