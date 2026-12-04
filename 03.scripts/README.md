@@ -32,7 +32,7 @@ bash bootstrap_project.sh /path/to/new_project new_project hpc02
 ## validate
 
 ```bash
-python3 validate_project.py <project_root>
+python3 validate_project.py <project_root> [--no-yaml] [--no-code-size]
 ```
 
 检查项：
@@ -48,6 +48,7 @@ python3 validate_project.py <project_root>
 - G-DAT-02：00.rawdata 文档；
 - G-CFG-02/03：paths 的八段必需键、pipeline 是否存在；
 - G-CFG-04：脚本里的硬编码路径（FAIL）；
+- G-COD-18：源码文件行数（>400 WARN，>800 FAIL，`99.archive/` 除外）；
 - G-RUN-13：`lib/run_wrapper.sh` 是否存在（缺失只报 WARN）。
 
 退出码：0 = PASS；1 = 有 FAIL；2 = 参数错误。
@@ -75,7 +76,8 @@ bash tests/golden.sh         # 端到端检查，输出 GOLDEN: PASS
 
 - 如果 `/tmp` 满（hpc01 根分区曾 100%），`mktemp` 会报 `No space left on device`。
   先 `mkdir -p <project>/99.temp/tmp`，再 `TMPDIR=<project>/99.temp/tmp bash bootstrap_project.sh ...`。
-- 校验只覆盖“结构性 MUST”，不检查科学正确性。
+- 校验只覆盖“结构性 MUST”，不检查科学正确性；注释质量与单一职责仍需人工按 G-COD-17/18 抽查。
 - `--no-yaml` 可在没有 PyYAML 的环境跳过配置键检查。
+- `--no-code-size` 供存量项目暂时跳过 400/800 行检查，便于先制定拆分计划；新项目不应使用。
 - 新项目建议在 CI/提交前跑一次；存量项目可以先跑，按输出补缺。
 - `99.temp/` 与 `__pycache__/` 已在 `.gitignore`，golden 产物不会进版本库。

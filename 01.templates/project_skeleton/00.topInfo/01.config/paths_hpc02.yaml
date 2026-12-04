@@ -7,7 +7,7 @@ project:
   host: hpc02
   shared_fs: ""
   fs_owner_host: ""
-  workflow: 00.topInfo/02.activedoc/2026-12-03_workflow_v1.md
+  workflow: 00.topInfo/02.activedoc/2026-12-04_workflow_v1.md
 
 execution:
   io_bound_host: ""

@@ -3,7 +3,7 @@
 
 project:
   name: project_skeleton
-  workflow: 2026-12-03_workflow_v1.md
+  workflow: 2026-12-04_workflow_v1.md
   seed: 20260101
 
 reference: {}

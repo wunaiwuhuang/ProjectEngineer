@@ -105,7 +105,7 @@ TITLE=采用 ProjectEngineer 规范
 BACKGROUND=新项目启动，需要统一的目录、文档、配置、运行规范。
 OPTION_A=从零自建目录
 OPTION_B=遵循 ProjectEngineer（选定）
-DECISION=遵循 ProjectEngineer v2（2026-11-20）
+DECISION=遵循 ProjectEngineer v3（2026-12-04）
 RATIONALE=统一结构，便于交接与复现
 IMPACT=目录、文档、run、审计按 General 执行
 STAGES=全部
@@ -131,7 +131,7 @@ write "README.md" <<'EOF'
 # {{PROJECT_NAME}}
 
 > 状态：骨架已建立（{{DATE}}）；00.rawdata 待填，01 起待实现。
-> 遵循：ProjectEngineer v2（2026-11-20）
+> 遵循：ProjectEngineer v3（2026-12-04）
 > 根目录：{{PROJECT_ROOT}}
 
 ## 顶层结构
@@ -244,6 +244,8 @@ write "01.src/script/README.md" <<'EOF'
 3. 每个 stage 有 README + AUDIT。
 4. 下游依赖上游。
 5. 阶段目录只用两位数字，字母后缀只用于脚本名。
+6. 每个源码文件只解决一个独立问题；目标 400 行以内，硬上限 800 行。
+7. 公开接口写 docstring/头注释；注释解释 Why，不逐行翻译代码。
 EOF
 
 write "01.src/script/AUDIT.md" <<'EOF'

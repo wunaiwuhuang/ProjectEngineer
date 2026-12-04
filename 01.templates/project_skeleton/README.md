@@ -1,7 +1,7 @@
 # project_skeleton
 
-> 状态：骨架已建立（2026-12-03）；00.rawdata 待填，01 起待实现。
-> 遵循：ProjectEngineer v2（2026-11-20）
+> 状态：骨架已建立（2026-12-04）；00.rawdata 待填，01 起待实现。
+> 遵循：ProjectEngineer v3（2026-12-04）
 > 根目录：/storage3/kwonschullab/Brian/ProjectEngineer/99.temp/_skeleton_build
 
 ## 顶层结构

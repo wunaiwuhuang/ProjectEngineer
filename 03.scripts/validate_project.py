@@ -3,7 +3,7 @@
 # ============================================================================
 # File     : validate_project.py
 # Purpose  : Check a project against ProjectEngineer General MUST rules.
-# Usage    : python3 validate_project.py <project_root> [--no-yaml]
+# Usage    : python3 validate_project.py <project_root> [--no-yaml] [--no-code-size]
 # Outputs  : one line per check, summary, exit 1 on any FAIL.
 # ============================================================================
 """Validate a project skeleton against ProjectEngineer General."""
@@ -18,6 +18,9 @@ TOP_DIRS = ["00.topInfo", "01.src", "02.envs", "03.tools",
 TOPINFO_DIRS = ["01.config", "02.activedoc", "99.history"]
 SRC_DIRS = ["script", "logs", "envlists"]
 STAGE_RE = re.compile(r"^\d{2}\.[a-z0-9_]+$")
+CODE_EXTS = (".py", ".sh")
+CODE_TARGET_LINES = 400
+CODE_MAX_LINES = 800
 
 FIXED_DOCS = [
     "README.md",
@@ -224,10 +227,61 @@ def check_hardcoded_paths(root):
         add("PASS", "G-CFG-04", "no obvious hardcoded storage paths in scripts")
 
 
+def count_lines(path):
+    try:
+        with open(path, "rb") as handle:
+            return sum(1 for _ in handle)
+    except OSError:
+        return 0
+
+
+def summarize_files(items, limit=5):
+    shown = items[:limit]
+    text = ", ".join("%s (%d lines)" % (rel, lines) for rel, lines in shown)
+    if len(items) > limit:
+        text += ", ... (%d more)" % (len(items) - limit)
+    return text
+
+
+def check_code_sizes(root):
+    script = os.path.join(root, "01.src", "script")
+    if not os.path.isdir(script):
+        return
+    oversized = []
+    large = []
+    for base, dirs, files in os.walk(script):
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", "99.archive")]
+        for name in files:
+            if not name.endswith(CODE_EXTS):
+                continue
+            path = os.path.join(base, name)
+            lines = count_lines(path)
+            rel = os.path.relpath(path, root)
+            if lines > CODE_MAX_LINES:
+                oversized.append((rel, lines))
+            elif lines > CODE_TARGET_LINES:
+                large.append((rel, lines))
+    if oversized:
+        add("FAIL", "G-COD-18",
+            "source files exceed %d lines: %s" %
+            (CODE_MAX_LINES, summarize_files(oversized)))
+    else:
+        add("PASS", "G-COD-18",
+            "no source file exceeds %d lines" % CODE_MAX_LINES)
+    if large:
+        add("WARN", "G-COD-18",
+            "source files exceed the %d-line target: %s" %
+            (CODE_TARGET_LINES, summarize_files(large)))
+    else:
+        add("PASS", "G-COD-18",
+            "no source file exceeds the %d-line target" % CODE_TARGET_LINES)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_root")
     parser.add_argument("--no-yaml", action="store_true")
+    parser.add_argument("--no-code-size", action="store_true")
     args = parser.parse_args()
     root = os.path.abspath(args.project_root)
     if not os.path.isdir(root):
@@ -241,6 +295,8 @@ def main():
     if not args.no_yaml:
         check_config(root)
     check_hardcoded_paths(root)
+    if not args.no_code_size:
+        check_code_sizes(root)
 
     fails = [item for item in results if item[0] == "FAIL"]
     warns = [item for item in results if item[0] == "WARN"]

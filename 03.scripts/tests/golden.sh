@@ -51,6 +51,25 @@ else
     bad "validator did not say PASS"; cat "$WORK/validate.log"
 fi
 
+echo "[2b] file-size rule"
+cp -a "$WORK/clean" "$WORK/big"
+mkdir -p "$WORK/big/01.src/script/01.analysis_example"
+for _ in $(seq 1 801); do echo "x = 1"; done > "$WORK/big/01.src/script/01.analysis_example/99.big.py"
+if "$PYTHON" "$VALIDATE" "$WORK/big" > "$WORK/validate_big.log" 2>&1; then
+    bad "oversized file did not fail validation"; cat "$WORK/validate_big.log"
+else
+    if grep -q "G-COD-18" "$WORK/validate_big.log"; then
+        ok "oversized file fails G-COD-18"
+    else
+        bad "G-COD-18 not reported"; cat "$WORK/validate_big.log"
+    fi
+fi
+if "$PYTHON" "$VALIDATE" "$WORK/big" --no-code-size > "$WORK/validate_big_skip.log" 2>&1; then
+    ok "--no-code-size skips the size check"
+else
+    bad "--no-code-size did not skip the size check"; cat "$WORK/validate_big_skip.log"
+fi
+
 echo "[3] structure matches the committed snapshot"
 ( cd "$WORK/clean" && find . -type f | sort ) > "$WORK/files.new"
 ( cd "$SNAP" && find . -type f ! -name GENERATED.md | sort ) > "$WORK/files.snap"

@@ -40,4 +40,6 @@
   不在本目录复制 wrapper。
 - 日志写 01.src/logs/YYYYMMDD_HHMMSS-{{STAGE}}-<script>.log。
 - 每次执行生成 run 目录，不覆盖历史；run 结构见 General 08。
+- 每个源码文件只解决一个独立问题；目标 400 行以内，硬上限 800 行（G-COD-18）。
+- 公开接口写 docstring/头注释；注释解释 Why，不逐行翻译代码（G-COD-17）。
 - 新增或修改脚本时同步更新本目录 AUDIT.md 与 01.src/script/AUDIT.md。
