@@ -70,6 +70,36 @@ else
     bad "--no-code-size did not skip the size check"; cat "$WORK/validate_big_skip.log"
 fi
 
+echo "[2c] function/docstring/assert/format rules"
+cp -a "$WORK/clean" "$WORK/quality"
+mkdir -p "$WORK/quality/01.src/script/01.analysis_example"
+"$PYTHON" - "$WORK/quality/01.src/script/01.analysis_example/98.quality.py" <<'PY'
+import sys
+
+path = sys.argv[1]
+lines = ["import os; import sys", "def main():"]
+lines += ["    x = %d" % i for i in range(155)]
+lines += ["def public_no_doc():", "    assert False", "def self_check():", "    return io.count_lines(__file__)"]
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write("\n".join(lines) + "\n")
+PY
+if "$PYTHON" "$VALIDATE" "$WORK/quality" > "$WORK/validate_quality.log" 2>&1; then
+    bad "code-quality violations did not fail validation"; cat "$WORK/validate_quality.log"
+else
+    for rule in G-COD-19 G-COD-20 G-COD-21 G-COD-22; do
+        if grep -q "$rule" "$WORK/validate_quality.log"; then
+            ok "quality rule reported: $rule"
+        else
+            bad "quality rule not reported: $rule"; cat "$WORK/validate_quality.log"
+        fi
+    done
+fi
+if "$PYTHON" "$VALIDATE" "$WORK/quality" --legacy-code > "$WORK/validate_quality_skip.log" 2>&1; then
+    ok "--legacy-code skips code-quality checks"
+else
+    bad "--legacy-code did not skip code-quality checks"; cat "$WORK/validate_quality_skip.log"
+fi
+
 echo "[3] structure matches the committed snapshot"
 ( cd "$WORK/clean" && find . -type f | sort ) > "$WORK/files.new"
 ( cd "$SNAP" && find . -type f ! -name GENERATED.md | sort ) > "$WORK/files.snap"

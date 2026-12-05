@@ -14,4 +14,7 @@ Rules:
 4. Downstream depends on upstream.
 5. Stage directories use two digits only; letter suffixes are for script names only.
 6. Each source file solves one independent problem; aim for 400 lines or fewer and a hard maximum of 800 lines.
-7. Public interfaces have docstrings/header comments; comments explain why, not what.
+7. Public interfaces have docstrings; comments explain why, not what.
+8. Keep functions small; main() only orchestrates, hard maximum 150 lines.
+9. Production validation raises project exceptions; no bare assert.
+10. Generated docs/manifests use templates or markers with a single writer; expected counts/IDs live in one source.

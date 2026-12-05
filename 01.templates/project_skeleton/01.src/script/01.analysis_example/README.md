@@ -1,7 +1,7 @@
 # 01.analysis_example
 
-Workflow version: v1 (2026-12-04)
-Detailed method: section 4.2 of 00.topInfo/02.activedoc/2026-12-04_workflow_v1.md
+Workflow version: v1 (2026-12-05)
+Detailed method: section 4.2 of 00.topInfo/02.activedoc/2026-12-05_workflow_v1.md
 
 ## Purpose
 
@@ -29,7 +29,7 @@ TODO
 |---|---|---|
 | (to be implemented) | — | To be implemented |
 
-## Current status (2026-12-04)
+## Current status (2026-12-05)
 
 To be implemented.
 
@@ -41,5 +41,9 @@ To be implemented.
 - Write logs to 01.src/logs/YYYYMMDD_HHMMSS-01.analysis_example-<script>.log.
 - Every execution creates a run directory; never overwrite history. See General 08 for the run structure.
 - Each source file solves one independent problem; aim for 400 lines or fewer and a hard maximum of 800 lines (G-COD-18).
-- Public interfaces have docstrings/header comments; comments explain why, not what (G-COD-17).
+- Keep functions small; `main()` only orchestrates, target 80 lines and hard maximum 150 (G-COD-19).
+- Public interfaces have docstrings; comments explain why, not what (G-COD-17, G-COD-21).
+- Production validation raises project exceptions; no bare `assert` (G-COD-22).
+- Expected cardinalities, panels, and biological IDs live in one config/asset source (G-COD-05).
+- Generated docs/manifests use templates or markers with a single writer (G-DOC-15).
 - When adding or modifying a script, update this directory's AUDIT.md and 01.src/script/AUDIT.md.

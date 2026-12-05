@@ -22,6 +22,8 @@ Stage and script names are illustrative only; a real project can replace them ac
 | Code/results mirror | G-LAY-06 |
 | Documents and CURRENT | G-DOC-01 / 02 / 03 / 07 / 08 / 09 |
 | Configuration and frozen tables | G-CFG-01 / 02 / 03 / 05 / 06 |
+| Code quality: comments, functions, files | G-COD-05 / 17 / 18 / 19 / 20 / 21 / 22 |
+| Generated documents and manifests | G-DOC-15 |
 | Raw data is append-only | G-DAT-01 / 02 / 03 / 05 |
 | Six-file run record | G-RUN-01 / 02 / 04 / 05 / 06 |
 | Execution location | G-EXE-01 / 02 |

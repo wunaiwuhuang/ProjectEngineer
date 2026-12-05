@@ -1,7 +1,7 @@
 # project_skeleton
 
-> Status: skeleton created (2026-12-04); 00.rawdata to be filled, 01 onward to be implemented.
-> Follows: ProjectEngineer v3 (2026-12-04)
+> Status: skeleton created (2026-12-05); 00.rawdata to be filled, 01 onward to be implemented.
+> Follows: ProjectEngineer v3.1 (2026-12-05)
 > Root: /storage3/kwonschullab/Brian/ProjectEngineer/99.temp/_skeleton_build
 
 ## Top-level structure

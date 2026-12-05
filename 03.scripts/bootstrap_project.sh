@@ -105,7 +105,7 @@ TITLE=Adopt the ProjectEngineer specification
 BACKGROUND=A new project starts and needs uniform directory, documentation, configuration, and run conventions.
 OPTION_A=Build directories from scratch
 OPTION_B=Follow ProjectEngineer (selected)
-DECISION=Follow ProjectEngineer v3 (2026-12-04)
+DECISION=Follow ProjectEngineer v3.1 (2026-12-05)
 RATIONALE=Uniform structure for easier handover and reproducibility
 IMPACT=Directories, documents, runs, and audits follow General
 STAGES=All
@@ -131,7 +131,7 @@ write "README.md" <<'EOF'
 # {{PROJECT_NAME}}
 
 > Status: skeleton created ({{DATE}}); 00.rawdata to be filled, 01 onward to be implemented.
-> Follows: ProjectEngineer v3 (2026-12-04)
+> Follows: ProjectEngineer v3.1 (2026-12-05)
 > Root: {{PROJECT_ROOT}}
 
 ## Top-level structure
@@ -245,7 +245,10 @@ Rules:
 4. Downstream depends on upstream.
 5. Stage directories use two digits only; letter suffixes are for script names only.
 6. Each source file solves one independent problem; aim for 400 lines or fewer and a hard maximum of 800 lines.
-7. Public interfaces have docstrings/header comments; comments explain why, not what.
+7. Public interfaces have docstrings; comments explain why, not what.
+8. Keep functions small; main() only orchestrates, hard maximum 150 lines.
+9. Production validation raises project exceptions; no bare assert.
+10. Generated docs/manifests use templates or markers with a single writer; expected counts/IDs live in one source.
 EOF
 
 write "01.src/script/AUDIT.md" <<'EOF'

@@ -4,7 +4,7 @@ Teaching case library. **This is not a project ledger**: it records no real proj
 
 | Case | What it demonstrates |
 |---|---|
-| `case01_cas13b_immune` | A nine-stage Cas13b-like workflow: layout, documents, configuration, stage contracts, data/runs, common lessons, validation |
+| `case01_cas13b_immune` | A nine-stage Cas13b-like workflow: layout, documents, configuration, stage contracts, code quality, data/runs, common lessons, validation |
 
 ## Rules
 
