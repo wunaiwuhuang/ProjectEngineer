@@ -1,7 +1,7 @@
 # 01.analysis_example
 
-流程版本：v1（2026-12-04）
-详细方法：00.topInfo/02.activedoc/2026-12-04_workflow_v1.md 第 4.2 节
+流程版本：v1（2026-12-05）
+详细方法：00.topInfo/02.activedoc/2026-12-05_workflow_v1.md 第 4.2 节
 
 ## 目的
 
@@ -29,7 +29,7 @@ TODO
 |---|---|---|
 | （待实现） | — | 待实现 |
 
-## 当前状态（2026-12-04）
+## 当前状态（2026-12-05）
 
 待实现。
 
@@ -41,5 +41,9 @@ TODO
 - 日志写 01.src/logs/YYYYMMDD_HHMMSS-01.analysis_example-<script>.log。
 - 每次执行生成 run 目录，不覆盖历史；run 结构见 General 08。
 - 每个源码文件只解决一个独立问题；目标 400 行以内，硬上限 800 行（G-COD-18）。
-- 公开接口写 docstring/头注释；注释解释 Why，不逐行翻译代码（G-COD-17）。
+- 函数保持小；`main()` 只做编排，目标 80 行、硬上限 150 行（G-COD-19）。
+- 公开接口写 docstring；注释解释 Why，不逐行翻译代码（G-COD-17、G-COD-21）。
+- 生产校验抛项目异常，不用裸 `assert`（G-COD-22）。
+- 期望基数、panel、生物 ID 只存一份配置/资产（G-COD-05）。
+- 生成文档/manifest 用模板或 marker，单一写入（G-DOC-15）。
 - 新增或修改脚本时同步更新本目录 AUDIT.md 与 01.src/script/AUDIT.md。

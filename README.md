@@ -3,7 +3,7 @@
 
 # ProjectEngineer · 项目工程规范
 
-> 版本：2026-12-04（v3）
+> 版本：2026-12-05（v3.1）
 > 状态：active
 > 适用范围：HKUSBMS 计算项目
 
@@ -87,7 +87,7 @@ python3 03.scripts/validate_project.py <project_root>
 
 ## 版本规则
 
-- 本规范用**日期版本**：`YYYY-MM-DD`，当前为 `2026-12-04`（v3；同日修订不换日期，用版本号区分）。
+- 本规范用**日期版本**：`YYYY-MM-DD`，当前为 `2026-12-05`（v3.1；同日修订不换日期，用版本号区分）。
 - General 的规则编号稳定；废弃规则不删号，标记 `DEPRECATED` 并说明替代项。
 - 项目不必与规范同版本；项目在 `README.md` 里写“遵循 ProjectEngineer vYYYY-MM-DD”。
 - 改版顺序固定：General → RealProject → 模板 / 清单 / 脚本；版本历史记在本文件末尾。
@@ -99,3 +99,4 @@ python3 03.scripts/validate_project.py <project_root>
 | v1 | 2026-11-20 | 首版：General 12 个主题、RealProject 案例、9 个模板、5 个清单、bootstrap 与 validator。 |
 | v2 | 2026-11-20 | 阶段编号禁用字母后缀（仅脚本可用）；归档检查补全为三处；meta 字段表与 `interrupted` 状态；`run_wrapper.sh` 移入 `lib/` 并由 bootstrap 生成；模板成为唯一渲染源，`project_skeleton` 改为生成物；新增 `render_tpl.py`、`refresh_skeleton.sh`、`tests/golden.sh`。 |
 | v3 | 2026-12-04 | 新增代码注释规范 `G-COD-17` 与文件规模/单一职责规范 `G-COD-18`；validator 增加 400 行 WARN、800 行 FAIL 与 `--no-code-size`；阶段模板、验收/审计/交接清单与 RealProject 案例同步。 |
+| v3.1 | 2026-12-05 | 新增函数规模 `G-COD-19`、可读格式 `G-COD-20`、公开接口 docstring `G-COD-21`、错误契约 `G-COD-22`、生成文档单一写入 `G-DOC-15`；扩展 `G-COD-05` 冻结基数/ID；validator 增加 AST 检查与 `--legacy-code`；RealProject 增加函数级代码质量案例。 |
